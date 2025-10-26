@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        table{
+           border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+        td , th {
+            border: 1px solid black;
+            text-align: center;
+            padding: 10px;
+            
+        }
+        thead{
+            background-color: #ccc
+        }
+        input{
+         margin-left: 50%;
+            margin-top: 20px
+        }
+    </style>
+</head>
+<body>
+<input id="search" type="search" placeholder="Search...">
+<table>
+    <thead>
+        <tr>
+            <th>firstname</th>
+            <th>lirstname</th>
+            <th>email</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>bill</td>
+            <td>gates</td>
+            <td>billgates@msn.com</td>
+        </tr>
+         <tr>
+            <td>steve		</td>
+            <td>jobs</td>
+            <td>setve@apple.com</td>
+        </tr>
+         <tr>
+            <td>linus		</td>
+            <td>torvalds</td>
+            <td>torvalds@linux.com</td>
+        </tr>
+         <tr>
+            <td>lisa		</td>
+            <td>hamish</td>
+            <td>lisa@ciw.com</td>
+        </tr>
+    </tbody>
+</table>
+<script src="jquery-3.5.1.min.js"></script>
+<script>
+    $(document).ready(function(){
+      $('#search').keyup(function(){
+    var  search = $(this).val().toLocaleLowerCase();
+          $('tbody tr').filter(function(){
+              $(this).toggle( $(this).text().toLocaleLowerCase().indexOf(search) >=0);
+          })
+      })
+        
+    })
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
